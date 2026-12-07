@@ -1,0 +1,13 @@
+# Segredos e configuração local
+config.local.php
+.env
+service-account*.json
+*-firebase-adminsdk-*.json
+storage/*
+!storage/.gitkeep
+# IDE / SO / logs
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

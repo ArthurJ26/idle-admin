@@ -1,0 +1,17 @@
+// Sugestão para o firestore.rules do app (o painel usa conta de serviço e ignora as regras).
+// Garante que nenhum usuário comum se torne admin nem altere punições da própria conta.
+match /admins/{id}        { allow read, write: if false; }
+match /acessos/{id}       { allow create: if request.auth != null
+                              && request.resource.data.uid == request.auth.uid;
+                            allow read, update, delete: if false; }
+match /penalidades/{id}   { allow read, write: if false; }
+match /denuncias/{id}     { allow create: if request.auth != null
+                              && request.resource.data.denuncianteId == request.auth.uid;
+                            allow read, update, delete: if false; }
+match /usuarios/{uid} {
+  allow read: if request.auth != null;
+  allow create: if request.auth.uid == uid;
+  allow update: if request.auth.uid == uid
+    && !request.resource.data.diff(resource.data).affectedKeys()
+         .hasAny(['statusConta','suspensoAte','motivoPenalidade']);
+}
